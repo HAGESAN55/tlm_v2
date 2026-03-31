@@ -18,14 +18,24 @@ Route::get('/', function () {
     return view('welcome');
 });
 
-// Login
+// Login Authentication
 Route::get('/login', [AuthController::class, 'showlogin'])->name('login');
 Route::post('/login', [AuthController::class, 'login']);
-
-// Dashboard
-Route::get('/dashboard', function () {
-    return view('dashboard');
-})->middleware('auth');
-
-// Logout
 Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
+
+// ADMIN
+Route::middleware(['auth', 'role:admin'])->group(function () {
+    Route::get('/admin/dashboard', function () {
+        return view('admin.dashboard');
+    });
+});
+
+// USER
+Route::middleware(['auth', 'role:user'])->group(function () {
+    Route::get('/user/dashboard', function () {
+        return view('user.dashboard');
+    });
+});
+
+
+
