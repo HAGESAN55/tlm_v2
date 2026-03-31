@@ -1,6 +1,7 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\AuthController;
 
 /*
 |--------------------------------------------------------------------------
@@ -16,3 +17,15 @@ use Illuminate\Support\Facades\Route;
 Route::get('/', function () {
     return view('welcome');
 });
+
+// Login
+Route::get('/login', [AuthController::class, 'showlogin'])->name('login');
+Route::post('/login', [AuthController::class, 'login']);
+
+// Dashboard
+Route::get('/dashboard', function () {
+    return view('dashboard');
+})->middleware('auth');
+
+// Logout
+Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
